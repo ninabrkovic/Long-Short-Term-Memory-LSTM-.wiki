@@ -39,9 +39,8 @@ The following section will shortly explain how to use the trained LSTM model to 
 If you want to improve your LSTM model, you can for example change the number of characters as output for a given seed or remove all the punctuations or commas in the source text and thereby changing the models’ vocabulary. You can also change the number of training epochs or add additional layers/memory units to the model. 
 
 ## References:
-• "Understanding LSTM Networks"
-• "LSTM: A Search Space Odyssey"
-• "A Beginner's Guide to LSTMs and Recurrent Neural Networks"
-• "Recurrent neural networks and LSTM tutorial in Python and TensorFlow"
-• "Text Generation With LSTM Recurrent Neural Networks in Python with Keras" 
-
+* ["Understanding LSTM Networks"](https://colah.github.io/posts/)
+* ["LSTM: A Search Space Odyssey"](https://arxiv.org/pdf/1503.04069.pdf)
+* ["A Beginner's Guide to LSTMs and Recurrent Neural Networks"](https://skymind.ai/wiki/lstm)
+* ["Recurrent neural networks and LSTM tutorial in Python and TensorFlow"](https://adventuresinmachinelearning.com/recurrent-neural-networks-lstm-tutorial-tensorflow/)
+* ["Text Generation With LSTM Recurrent Neural Networks in Python with Keras"](https://machinelearningmastery.com/text-generation-lstm-recurrent-neural-networks-python-keras/)
