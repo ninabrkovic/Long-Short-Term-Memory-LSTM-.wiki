@@ -9,8 +9,9 @@ LSTM networks are a type of Recurrent Neural Network, capable of learning long-t
 LSTM networks work well on a variety of problems and are widely used for e.g. language modeling and translation, analysis of audio and handwriting recognition and generation, which will be the focus in the notebook. LSTM networks can learn the sequences of a problem and then generate entirely new plausible sequences for the problem domain. This type of generative models are useful to study the problem domain itself.
 
 ## Case: Text generation with LSTM – “Dracula” by Bram Stoker
-In the following, we will create a generative model for text, character-by-character using LSTM recurrent neural networks with Keras . The model is developed to generate plausible text sequences for a given problem. In this case, we will use the book ["Dracula" by Bram Stoker](https://www.gutenberg.org/ebooks/345) as the dataset. We are going to develop a LSTM model to learn the dependencies between characters and the conditional probabilities of characters in sequences. And then we can generate new and original sequences of characters.
+In the following, we will create a generative model for text, character-by-character using LSTM recurrent neural networks with Keras. The model is developed to generate plausible text sequences for a given problem. In this case, we will use the book ["Dracula" by Bram Stoker](https://www.gutenberg.org/ebooks/345) as the dataset. We are going to develop a LSTM model to learn the dependencies between characters and the conditional probabilities of characters in sequences. And then we can generate new and original sequences of characters.
 
 First we start by importing the classes and functions we will use to train out model.
 
 ![](https://i.imgur.com/8qucU2m.png)
+
