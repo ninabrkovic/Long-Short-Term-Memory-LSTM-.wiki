@@ -13,4 +13,4 @@ In the following, we will create a generative model for text, character-by-chara
 
 First we start by importing the classes and functions we will use to train out model.
 
-![](1.png)
+![](https://i.imgur.com/8qucU2m.png)
