@@ -14,4 +14,34 @@ In the following, we will create a generative model for text, character-by-chara
 First we start by importing the classes and functions we will use to train out model.
 
 ![](https://i.imgur.com/8qucU2m.png)
+![](https://i.imgur.com/lx3I2kK.png)
+
+Then we load the text file for the book and convert all of the characters to lowercase. We convert all of the characters to reduce the vocabulary that the network must learn. After loading the book, the preprocessing of the data begins. The characters cannot be modelled directly, therefore we need to convert them to integers. This is done by creating a set of all the different characters in the book and then creating a map of each character to a unique integer. Finally we summarize the dataset by printing the total numbers of characters in the book and the total number of different characters in the vocabulary.
+
+### Preprocessing
+![](https://i.imgur.com/7AF5xVU.png)
+
+We can see that the Dracula book has 846.028 characters. After converting to lowercase, we get 69 different characters in the vocabulary for the network to learn. Next we split the book text into subsequences with a length of 100 characters. Each training pattern is comprised of 100 time steps of one character (X) followed by one character output (y). Each character in the book is learned from the 100 characters that preceded it - except the first 100 characters. Afterwards we convert the characters to integers.
+
+![](https://i.imgur.com/yfb8cDz.png)
+
+We can see that when we split up the dataset into training data for the network to learn, we have about 84500 training patterns. This makes sense as we excluded the first 100 characters - we then have one training pattern to predict each of the remaining characters.
+
+Next step is to transform the list of input sequences into the form [samples, time steps, features] and rescale the integers to the range 0 to 1, so it is easier to lean by the LSTM network that uses the sigmoid activation function by default. Afterwards we need to convert the output patterns, which are the single characters converted to integers. This is so that we can configure the network to predict the probability of each of the 69 different characters in the vocabulary. Each y-value is converted to a vector with a length of 69 with all zeros except with a 1 in the column for the letter (integer) that the pattern represents.
+
+### Defining the LSTM model 
+We define the LSTM model with a single hidden layer with 256 memory units, a dropout with a probability of 20 and an output Dense layer using the softmax activation funktion to output a probability prediction for each of the 69 characters between 0 and 1. The problem is a single character classification problem with 69 classes and is defined as optimizing the log loss (cross entropy) - in this case using the 'adam' optimization algorithm for speed.
+
+![](https://i.imgur.com/U4VtVO8.png)
+
+### Generating text with the LSTM model 
+The following section will shortly explain how to use the trained LSTM model to generate text. First the integers from before must be converted to characters, so that the predictions are understandable. Then you start off with a random sequence as input, generate the next character, update the sequence to add the generated character on the end and trim off the first character, which will be repeated for as long as you want to predict new characters. 
+If you want to improve your LSTM model, you can for example change the number of characters as output for a given seed or remove all the punctuations or commas in the source text and thereby changing the models’ vocabulary. You can also change the number of training epochs or add additional layers/memory units to the model. 
+
+## References:
+• "Understanding LSTM Networks"
+• "LSTM: A Search Space Odyssey"
+• "A Beginner's Guide to LSTMs and Recurrent Neural Networks"
+• "Recurrent neural networks and LSTM tutorial in Python and TensorFlow"
+• "Text Generation With LSTM Recurrent Neural Networks in Python with Keras" 
 
